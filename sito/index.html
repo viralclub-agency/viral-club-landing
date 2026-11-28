@@ -305,6 +305,19 @@ button{font-family:var(--font)}
 .svc .when{display:flex;align-items:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-weight:700;font-size:14px}
 .svc .when::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
 
+.game{padding-block:8px 48px}
+.gcard{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:0;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#141416,#0e0e0f);color:var(--fg);text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.gcard:hover{border-color:rgba(227,18,11,.6);transform:translateY(-2px);box-shadow:0 0 34px var(--red-glow)}
+.gimg{position:relative;align-self:stretch;min-height:220px}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#111112)}
+.gbeta{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.08em;background:var(--red);color:#fff;border-radius:999px;padding:5px 10px}
+.gtxt{padding:28px}
+.gtxt>span:first-child{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.gtxt h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+.gtxt p{color:var(--muted);margin-top:10px}
+.gtxt .pill{margin-top:20px}
+@media (max-width:760px){.gcard{grid-template-columns:1fr}.gimg{aspect-ratio:16/10;min-height:0}.gimg::after{background:linear-gradient(180deg,transparent 60%,#111112)}.gtxt{padding:20px 20px 24px}}
 .final{text-align:center;padding-block:24px 64px}
 .final .box{position:relative;overflow:hidden;border-radius:28px;padding:56px 24px;border:1px solid rgba(227,18,11,.45);background:radial-gradient(80% 120% at 50% 0%,#4a0603,#140404 60%,#0b0b0c)}
 .final .box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%);pointer-events:none}
@@ -462,6 +475,20 @@ button{font-family:var(--font)}
         <div class="when">Crescita forte dal terzo mese</div>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="game" aria-labelledby="game-t">
+  <div class="wrap">
+    <a class="gcard" href="gioco/">
+      <div class="gimg"><img src="img/gioco.jpg" alt="Lo stadio del gioco VIRAL CLUB pieno di tifosi" loading="lazy" width="800" height="467"><span class="gbeta">GIOCO 3D · BETA</span></div>
+      <div class="gtxt">
+        <span>HAI UN MINUTO?</span>
+        <h2 id="game-t">Riempi lo stadio.</h2>
+        <p>Sei in uno stadio vuoto. Ci sono due porte: Viral Club e le altre agenzie. Entra in una e guarda quanta gente arriva a vederti.</p>
+        <span class="pill">Gioca ora <b>→</b></span>
+      </div>
+    </a>
   </div>
 </section>
 
