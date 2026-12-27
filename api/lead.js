@@ -21,7 +21,7 @@ export async function POST(req) {
   const nome = String(d.nome || "").trim();
   const email = String(d.email || "").trim();
   const tel = String(d.telefono || "").replace(/[^0-9+]/g, "");
-  if (nome.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || tel.replace(/\D/g, "").length < 8) {
+  if (nome.length < 2 || tel.replace(/\D/g, "").length < 8) {
     return new Response("Dati mancanti", { status: 400 });
   }
   const telefono = tel.startsWith("+") ? tel : tel.startsWith("00") ? "+" + tel.slice(2) : "+39" + tel;
@@ -30,14 +30,14 @@ export async function POST(req) {
     "🔥 <b>NUOVA LEAD VIRALCLUB</b>",
     "",
     `👤 <b>Nome:</b> ${esc(nome)}`,
-    `📧 <b>Email:</b> ${esc(email)}`,
+    (email || null) && `📧 <b>Email:</b> ${esc(email)}`,
     `📞 <b>Telefono:</b> ${esc(telefono)}`,
-    `🏢 <b>Azienda:</b> ${esc(d.lavoro)}`,
-    `📍 <b>Città:</b> ${esc(d.citta)}`,
-    `🎯 <b>Cosa gli serve:</b> ${esc(d.obiettivo)}`,
+    (d.lavoro || null) && `🏢 <b>Azienda:</b> ${esc(d.lavoro)}`,
+    (d.citta || null) && `📍 <b>Città:</b> ${esc(d.citta)}`,
+    (d.obiettivo || null) && `🎯 <b>Cosa gli serve:</b> ${esc(d.obiettivo)}`,
     "",
     "🌐 <i>Dalla landing page</i>",
-  ].join("\n");
+  ].filter((r) => r || r === "").join("\n");
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID || "-1004443315871";
