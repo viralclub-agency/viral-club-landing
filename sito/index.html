@@ -401,6 +401,11 @@ button{font-family:var(--font)}
 @media (max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wcase,.wcase.wbig{grid-row:auto;min-height:260px}.waltri-g{grid-template-columns:1fr}.clients{grid-template-columns:1fr}.wtag{font-size:10px}.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 18px;margin-inline:-4px}.phone{flex:0 0 46%;scroll-snap-align:start}.hint-scroll{display:block}.cases{grid-template-columns:1fr}.case{min-height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cli-bot h3{font-size:16px}.av{width:32px;height:32px;font-size:14px}.two{grid-template-columns:1fr}}
 @media (max-width:520px){.cli{aspect-ratio:auto;min-height:200px}.cli .side{display:none}.cli-bot{padding-right:0}.answer{padding:22px}.stats{gap:28px}.bar small{display:none}.sugg button{font-size:15px;padding:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* WhatsApp */
+.wa{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font:700 16px var(--font);text-decoration:none}
+.wa-form{border:1px solid #25d366;color:#4be584;padding:14px 12px}
+.wa-fisso{position:fixed;z-index:19;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#25d366;color:#06240f;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.wa-fisso.show{opacity:1;visibility:visible;transform:none}
 /* modulo corto */
 .leadf.corto{margin-top:0;padding:18px;background:linear-gradient(180deg,#19191c,#111113);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 0 0 6px rgba(227,18,11,.07),0 24px 70px rgba(0,0,0,.55)}
 .leadf.corto label{color:#e6e6e8;font-size:14px}
@@ -432,6 +437,7 @@ button{font-family:var(--font)}
         <input class="trap" id="l-trap" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="lerr" id="l-err" role="alert" hidden></p>
         <button class="next" id="l-btn" type="submit">Voglio essere richiamato →</button>
+        <a class="wa wa-form" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20vostra%20pagina%3A%20vorrei%20sapere%20come%20aumentare%20i%20follower." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Scrivici su WhatsApp</a>
         <p class="nota">Chiamata gratuita, entro 24 ore. Usiamo i tuoi dati solo per ricontattarti: <a href="https://www.iubenda.com/privacy-policy/19476671" target="_blank" rel="noopener">privacy policy</a>.</p>
       </form>
       <div class="fatto" id="fatto" tabindex="-1" hidden></div>
@@ -524,6 +530,7 @@ button{font-family:var(--font)}
 
 
 </div>
+<a class="wa wa-fisso" id="waFisso" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20vostra%20pagina%3A%20vorrei%20sapere%20come%20aumentare%20i%20follower." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
 <div class="bar" id="bar"><div class="in">
   <div class="bar-txt"><strong>Vuoi risultati così?</strong><small>Diventa cliente: partiamo dalla tua attività.</small></div>
   <a class="pill toquiz" href="#barra">Parti da qui <b>→</b></a>
@@ -762,6 +769,9 @@ const DOMANDE=[
   const onScroll=()=>{if(closed)return;bar.classList.toggle("show",window.scrollY>window.innerHeight*0.8);};
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   $("#barX").onclick=()=>{closed=true;bar.classList.remove("show");};
+
+  /* WhatsApp fisso: compare quando il modulo (che ha già il suo pulsante) esce dallo schermo */
+  new IntersectionObserver(e=>$("#waFisso").classList.toggle("show",!e[e.length-1].isIntersecting)).observe($("#barra"));
 
   /* ---------- modulo corto: nome e telefono, la lead arriva sul canale Telegram ---------- */
   const f=$("#leadf"),err=$("#l-err"),btn=$("#l-btn"),nome=$("#l-nome"),tel=$("#l-tel");
