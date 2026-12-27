@@ -364,8 +364,8 @@ button{font-family:var(--font)}
   .hero>.kicker{grid-column:1;grid-row:1;justify-self:start}
   .hero>h1.hero-t{grid-column:1;grid-row:2;font-size:clamp(42px,3.9vw,60px)}
   .hero>.sub{grid-column:1;grid-row:3;font-size:23px}
-  .hero>.tv{grid-column:2;grid-row:1/4;margin:0;width:100%;align-self:center}
-  .hero>.sbox{grid-column:1/-1;grid-row:4;margin:48px auto 0;width:100%;max-width:760px}
+  .hero>.tv{grid-column:2;grid-row:1/5;margin:0;width:100%;align-self:center}
+  .hero>.sbox{grid-column:1;grid-row:4;margin:28px 0 0;width:100%;max-width:520px}
   .hero>.answer{grid-column:1/-1;grid-row:5;margin:20px auto 0;width:100%;max-width:760px}
   .hero::after{content:"";position:absolute;left:-6%;top:8%;width:60%;height:80%;background:radial-gradient(closest-side,rgba(227,18,11,.28),transparent);pointer-events:none;z-index:-1}
   .results h2,.services h2{font-size:52px}
@@ -401,6 +401,17 @@ button{font-family:var(--font)}
 @media (max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wcase,.wcase.wbig{grid-row:auto;min-height:260px}.waltri-g{grid-template-columns:1fr}.clients{grid-template-columns:1fr}.wtag{font-size:10px}.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 18px;margin-inline:-4px}.phone{flex:0 0 46%;scroll-snap-align:start}.hint-scroll{display:block}.cases{grid-template-columns:1fr}.case{min-height:240px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cli-bot h3{font-size:16px}.av{width:32px;height:32px;font-size:14px}.two{grid-template-columns:1fr}}
 @media (max-width:520px){.cli{aspect-ratio:auto;min-height:200px}.cli .side{display:none}.cli-bot{padding-right:0}.answer{padding:22px}.stats{gap:28px}.bar small{display:none}.sugg button{font-size:15px;padding:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* modulo corto */
+.leadf.corto{margin-top:0;padding:18px;background:linear-gradient(180deg,#19191c,#111113);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 0 0 6px rgba(227,18,11,.07),0 24px 70px rgba(0,0,0,.55)}
+.leadf.corto label{color:#e6e6e8;font-size:14px}
+.leadf.corto .next{font-size:17px;padding:17px 12px}
+.leadf.corto .nota{margin:0;font-size:13px;line-height:1.45;color:#b4b4ba}
+.leadf.corto .nota a{color:#fff}
+.fatto{padding:24px;border-radius:24px;background:#111113;border:1px solid #2f7a4c;outline:none}
+.fatto h2{font-size:24px;font-weight:700}
+.fatto p{margin-top:8px;color:#dcdcde}
+.sbox{margin-top:24px}
+@media (max-width:640px){.hero{padding-top:20px}.kicker{margin-bottom:12px;font-size:11px;letter-spacing:.08em}}
 </style>
 
 <div class="wrap">
@@ -410,9 +421,21 @@ button{font-family:var(--font)}
   </nav>
 
   <header class="hero">
-    <div class="kicker"><i></i>Social media e pubblicità</div>
-    <h1 class="hero-t">Vuoi <em>più clienti</em><br>o <em>più visibilità</em><br>per la tua attività?</h1>
-    <p class="sub"><span class="l1"><b>Dicci cosa ti serve</b> e noi ti rispondiamo</span><span class="l2">con cosa faremmo noi al posto tuo.</span></p>
+    <div class="kicker"><i></i>Caso reale · La Mole d'Oro, Torino</div>
+    <h1 class="hero-t"><em>+40.000 follower</em><br><em>in 2 mesi.</em><br>Il prossimo<br>puoi essere tu.</h1>
+    <p class="sub"><span class="l1"><b>L'abbiamo fatto con un orologiaio.</b></span><span class="l2">Ti diciamo gratis come farlo con te.</span></p>
+
+    <div class="sbox" id="barra">
+      <form class="leadf corto" id="leadf" novalidate>
+        <label for="l-nome"><span>Nome</span><input id="l-nome" type="text" autocomplete="name" placeholder="Es. Mario Rossi" required></label>
+        <label for="l-tel"><span>Telefono</span><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required></label>
+        <input class="trap" id="l-trap" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="lerr" id="l-err" role="alert" hidden></p>
+        <button class="next" id="l-btn" type="submit">Voglio essere richiamato →</button>
+        <p class="nota">Chiamata gratuita, entro 24 ore. Usiamo i tuoi dati solo per ricontattarti: <a href="https://www.iubenda.com/privacy-policy/19476671" target="_blank" rel="noopener">privacy policy</a>.</p>
+      </form>
+      <div class="fatto" id="fatto" tabindex="-1" hidden></div>
+    </div>
 
     <div class="tv" id="tv">
       <div class="body">
@@ -426,22 +449,6 @@ button{font-family:var(--font)}
       <div class="stand" aria-hidden="true"></div>
     </div>
 
-    <div class="sbox" id="barra">
-      <div class="sq"><strong id="sq-text">Cosa ti serve?</strong><span id="sq-step">1 di 3</span></div>
-      <div class="hint" id="hint">
-        <p>Scrivi qui ciò che ti serve<small>così capiamo qual è il servizio giusto per te</small></p>
-        <svg viewBox="0 0 90 70" aria-hidden="true"><path d="M82 6c-14 2-34 10-44 26-6 10-8 20-10 30"/><path d="M15 52l13 12 10-15"/></svg>
-      </div>
-      <form class="search" id="search" role="search">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <div class="tokens" id="tokens"></div>
-        <input id="q" type="text" maxlength="120" autocomplete="off" aria-label="Cosa ti serve?" placeholder="Scrivi qui ciò che ti serve">
-        <button class="go" type="submit" aria-label="Avanti">→</button>
-      </form>
-      <ul class="sugg" id="sugg"></ul>
-    </div>
-
-    <div class="answer" id="answer" hidden aria-live="polite"></div>
   </header>
 </div>
 
@@ -597,7 +604,7 @@ const DOMANDE=[
     const a=e.target.closest("a.toquiz");if(!a)return;
     e.preventDefault();
     $("#barra").scrollIntoView({behavior:"smooth",block:"center"});
-    const inp=$("#q");if(inp&&!inp.hidden)setTimeout(()=>inp.focus({preventScroll:true}),500);
+    const inp=$("#l-nome");if(inp&&!$("#leadf").hidden)setTimeout(()=>inp.focus({preventScroll:true}),500);
   });
 
   /* ---------- risultati ---------- */
@@ -756,139 +763,32 @@ const DOMANDE=[
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   $("#barX").onclick=()=>{closed=true;bar.classList.remove("show");};
 
-  /* ---------- barra con risposte pronte ---------- */
-  const q=$("#q"),sugg=$("#sugg"),tokens=$("#tokens"),answer=$("#answer");
-  let risposte=[];   // [{t,k?}]
-  let samplePromise=null;
-  try{samplePromise=window.claude&&window.claude.use?window.claude.use("sample"):null;}catch(e){}
-  const SEARCH_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
-
-  function paint(){
-    const step=risposte.length;
-    tokens.replaceChildren();
-    risposte.forEach((r,i)=>{const t=el("button","tok");t.type="button";t.title="Cambia risposta";t.append(document.createTextNode(r.t),el("b",null,"✕"));t.onclick=()=>{risposte=risposte.slice(0,i);answer.hidden=true;paint();q.focus();};tokens.append(t);});
-    if(step>=DOMANDE.length){
-      $("#sq-text").textContent="Ecco le tue risposte";$("#sq-step").textContent="Fatto";
-      q.placeholder="";q.hidden=true;sugg.hidden=true;$(".go").hidden=true;$("#hint").hidden=true;return;
+  /* ---------- modulo corto: nome e telefono, la lead arriva sul canale Telegram ---------- */
+  const f=$("#leadf"),err=$("#l-err"),btn=$("#l-btn"),nome=$("#l-nome"),tel=$("#l-tel");
+  const LEAD_URL="/api/lead",TESTO_BTN=btn.textContent;
+  const errore=(m,campo)=>{err.textContent=m;err.hidden=false;if(campo)campo.focus();};
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const n=nome.value.trim(),t=tel.value.replace(/[^0-9+]/g,"");
+    if(n.length<2)return errore("Scrivi il tuo nome.",nome);
+    if(t.replace(/\D/g,"").length<8)return errore("Controlla il numero di telefono: manca qualche cifra.",tel);
+    err.hidden=true;btn.disabled=true;btn.textContent="Invio in corso…";
+    try{
+      const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+      const r=await fetch(LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:n,telefono:t,sito:$("#l-trap").value}),signal:ctl.signal});
+      clearTimeout(tm);
+      if(!r.ok)throw 0;
+    }catch(_){
+      btn.disabled=false;btn.textContent=TESTO_BTN;
+      errore("La richiesta non è partita. Riprova, oppure scrivici a ");
+      const a=el("a",null,"viralclubagency@gmail.com");a.style.color="#fff";
+      a.href="mailto:viralclubagency@gmail.com?subject="+encodeURIComponent("Voglio essere richiamato")+"&body="+encodeURIComponent("Nome: "+n+"\nTelefono: "+t);
+      err.append(a,document.createTextNode("."));return;
     }
-    q.hidden=false;$(".go").hidden=false;
-    const d=DOMANDE[step];
-    $("#sq-text").textContent=d.q;$("#sq-step").textContent=(step+1)+" di "+DOMANDE.length;
-    q.setAttribute("aria-label",d.q);
-    q.placeholder=d.ph||"Scrivi qui ciò che ti serve";$("#hint").hidden=step>0;
-    list();
-  }
-  function list(){
-    const d=DOMANDE[risposte.length];if(!d)return;
-    const typed=q.value.trim();
-    const low=typed.toLowerCase();
-    const opts=d.opts.filter(o=>!low||o.t.toLowerCase().includes(low));
-    sugg.replaceChildren();sugg.hidden=false;
-    opts.forEach(o=>{const li=el("li");const b=el("button");b.type="button";b.innerHTML=SEARCH_SVG;b.append(el("span",null,o.t),el("span","arr","↗"));b.onclick=()=>pick(o);li.append(b);sugg.append(li);});
-    if(typed&&!opts.some(o=>o.t.toLowerCase()===low)){
-      const li=el("li");const b=el("button");b.type="button";b.innerHTML=SEARCH_SVG;
-      const s=el("span","typed","Usa: ");s.append(el("em",null,typed));b.append(s,el("span","arr","↗"));b.onclick=()=>pick({t:typed});li.append(b);sugg.append(li);
-    }
-  }
-  function pick(o){
-    risposte.push(o);q.value="";paint();
-    if(risposte.length>=DOMANDE.length) showForm(); else q.focus({preventScroll:true});
-  }
-  q.addEventListener("input",list);
-  $("#search").addEventListener("submit",e=>{e.preventDefault();const v=q.value.trim();if(!v){const first=sugg.querySelector("button");if(first)first.focus();return;}const d=DOMANDE[risposte.length];const m=d&&d.opts.find(o=>o.t.toLowerCase()===v.toLowerCase());pick(m||{t:v});});
-
-  function kind(){
-    const r=risposte[0]||{};
-    if(r.k) return r.k;
-    const t=(r.t||"").toLowerCase();
-    const cl=/client|pazient|vend|prenot/.test(t), vi=/visual|conosc|follower|social|pubblic|video/.test(t);
-    return cl&&vi?"entrambi":cl?"ads":vi?"social":"entrambi";
-  }
-  function stock(){
-    const k=kind();
-    const why={ads:"Ti servono clienti in tempi brevi. La pubblicità li porta già dalle prime settimane.",
-      social:"Ti serve farti conoscere con costanza. I video sui social ti fanno ricordare da chi vive nella tua zona.",
-      entrambi:"La pubblicità ti porta clienti subito. I social ti fanno conoscere e ti portano clienti anche dopo."}[k];
-    const passi={
-      ads:["Creiamo un'offerta semplice, con un motivo chiaro per contattarti adesso.","Mostriamo l'offerta solo alle persone che abitano vicino a te.","Ogni settimana controlliamo quanto ti costa ogni cliente e miglioriamo la campagna."],
-      social:["Prepariamo un piano con i video da pubblicare ogni settimana.","Giriamo e montiamo video che fermano lo scroll nei primi 2 secondi.","Trasformiamo le domande che ti fanno i clienti in video brevi."],
-      entrambi:["Accendiamo una campagna con un'offerta semplice, per portarti clienti subito.","Nel frattempo giriamo video che ti fanno conoscere nella tua zona.","I video che funzionano meglio diventano le nuove pubblicità, così spendi meno."]
-    }[k];
-    return{servizio:k,perche:why,passi};
-  }
-  /* ---------- modulo contatti: la lead arriva sul canale Telegram ---------- */
-  let lead={};
-  const LEAD_URL="/api/lead";
-  function showForm(){
-    answer.hidden=false;answer.replaceChildren();
-    answer.append(el("h2",null,"Ultimo passo: a chi mandiamo il piano?"),el("p","ans-why","Lasciaci i tuoi contatti: vedi subito cosa faremmo per te e ti richiamiamo entro 24 ore."));
-    const f=el("form","leadf");f.noValidate=true;
-    const campo=(id,lab,type,auto,ph)=>{const l=el("label");l.htmlFor=id;l.append(el("span",null,lab));const i=el("input");i.id=id;i.type=type;i.autocomplete=auto;i.placeholder=ph;i.required=true;l.append(i);f.append(l);return i;};
-    const nome=campo("l-nome","Nome e cognome","text","name","Es. Mario Rossi");
-    const email=campo("l-email","Email","email","email","Es. mario@gmail.com");
-    const tel=campo("l-tel","Telefono","tel","tel","Es. 333 123 4567");
-    const trap=el("input");trap.name="sito";trap.tabIndex=-1;trap.autocomplete="off";trap.className="trap";trap.setAttribute("aria-hidden","true");f.append(trap);
-    const pl=el("label","priv");const pc=el("input");pc.type="checkbox";pc.id="l-priv";pl.htmlFor="l-priv";const pt=el("span",null,"Accetto di essere ricontattato e il trattamento dei dati secondo la ");const pa=el("a",null,"privacy policy");pa.href="https://www.iubenda.com/privacy-policy/19476671";pa.target="_blank";pa.rel="noopener";pt.append(pa,document.createTextNode("."));pl.append(pc,pt);f.append(pl);
-    const err=el("p","lerr");err.hidden=true;
-    const btn=el("button","next","Vedi cosa faremmo per te →");btn.type="submit";
-    f.append(err,btn);answer.append(f);
-    nome.focus({preventScroll:true});
-    f.addEventListener("submit",async e=>{
-      e.preventDefault();
-      const n=nome.value.trim(),em=email.value.trim(),t=tel.value.replace(/[^0-9+]/g,"");
-      let m="";
-      if(n.length<2)m="Scrivi il tuo nome.";
-      else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))m="Controlla l'email: sembra scritta male.";
-      else if(t.replace(/\D/g,"").length<8)m="Controlla il numero di telefono.";
-      else if(!pc.checked)m="Spunta la casella della privacy per continuare.";
-      if(m){err.textContent=m;err.hidden=false;return;}
-      err.hidden=true;btn.disabled=true;btn.textContent="Invio in corso…";
-      lead={nome:n,email:em,telefono:t,obiettivo:risposte[0]?risposte[0].t:"",lavoro:risposte[1]?risposte[1].t:"",citta:risposte[2]?risposte[2].t:"",sito:trap.value};
-      try{
-        const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
-        const r=await fetch(LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead),signal:ctl.signal});
-        clearTimeout(tm);
-        if(!r.ok)throw 0;
-      }catch(_){
-        btn.disabled=false;btn.textContent="Vedi cosa faremmo per te →";
-        err.textContent="Non siamo riusciti a inviare la richiesta. Controlla la connessione e riprova.";err.hidden=false;return;
-      }
-      ask();
-    });
-  }
-  function render(d){
-    answer.replaceChildren();
-    answer.append(el("h2",null,"Ecco cosa faremmo per te"));
-    const lab={ads:"Pubblicità",social:"Gestione social",entrambi:"Pubblicità + Social"};
-    answer.append(el("p","ans-label","Il servizio giusto per te"),el("span","ans-service",lab[d.servizio]||lab.entrambi),el("p","ans-why",String(d.perche||"")));
-    answer.append(el("p","ans-label","I primi 3 passi"));
-    const ol=el("ol","steps");(Array.isArray(d.passi)?d.passi.slice(0,3):[]).forEach(p=>ol.append(el("li",null,String(p))));answer.append(ol);
-    const c=el("div","ans-cta");c.append(el("p",null,lead.nome?"Ti chiamiamo noi entro 24 ore, "+lead.nome.split(" ")[0]+", per la chiamata gratuita di 20 minuti.":"Ti chiamiamo noi entro 24 ore per la chiamata gratuita di 20 minuti."));
-    c.append(el("span","ans-ok","✓ Richiesta ricevuta"));
-    const r=el("button","again","↺ Ricomincia");r.type="button";r.onclick=()=>{risposte=[];lead={};answer.hidden=true;paint();q.focus();};
-    answer.append(c,r);
-  }
-  async function ask(){
-    answer.hidden=false;answer.replaceChildren();
-    const th=el("div","thinking");th.append(el("i"),document.createTextNode("Stiamo pensando alla tua attività…"));answer.append(th);
-    let sample=null;try{sample=samplePromise?await samplePromise:null;}catch(e){}
-    if(!sample){render(stock());return;}
-    const prompt=[
-      "Sei il consulente di VIRAL CLUB, agenzia italiana che fa gestione social (video pensati per diventare virali, anche con l'IA) e pubblicità su Meta e TikTok per attività locali.",
-      "Un visitatore ha risposto:",
-      "- Cosa gli serve: "+(risposte[0]?risposte[0].t:"non indicato"),
-      "- Che lavoro fa: "+(risposte[1]?risposte[1].t:"non indicato"),
-      "- Città: "+(risposte[2]?risposte[2].t:"non indicata"),
-      "Scegli il servizio: \"ads\" se gli servono clienti in fretta, \"social\" se vuole farsi conoscere o non sa cosa pubblicare, \"entrambi\" se servono tutte e due.",
-      "Regole di scrittura: italiano semplice, dai del tu, frasi corte e complete, ogni frase dice chiaramente cosa facciamo e perché. Niente slogan, niente parole inglesi tecniche, niente promesse di numeri.",
-      "\"perche\": 1-2 frasi (max 30 parole) che spiegano perché quel servizio è giusto per la SUA attività, nominandola.",
-      "\"passi\": 3 azioni concrete che faremmo noi per QUESTA attività, ognuna max 18 parole, che inizia con un verbo alla prima persona plurale (Creiamo, Giriamo, Mostriamo...).",
-      "Rispondi solo con JSON: {\"servizio\":\"ads|social|entrambi\",\"perche\":\"...\",\"passi\":[\"...\",\"...\",\"...\"]}"
-    ].join("\n");
-    try{const d=await sample.json(prompt,{modelTier:"quick"});if(!d||!Array.isArray(d.passi))throw 0;render(d);}
-    catch(e){render(stock());}
-  }
-  paint();
+    const ok=$("#fatto");
+    ok.append(el("h2",null,"Richiesta ricevuta, "+n.split(" ")[0]+"."),el("p",null,"Ti chiamiamo noi entro 24 ore al numero "+tel.value.trim()+"."));
+    f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});$("#bar").classList.remove("show");closed=true;
+  });
 })();
 </script>
 
