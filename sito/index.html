@@ -11,7 +11,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one centered column. Hero = big word + a Google-like search bar with ready-made answers under it (2 questions). Then results wall, two services, one CTA. */
 :root{
@@ -417,6 +417,141 @@ button{font-family:var(--font)}
 .fatto p{margin-top:8px;color:#dcdcde}
 .sbox{margin-top:24px}
 @media (max-width:640px){.hero{padding-top:20px}.kicker{margin-bottom:12px;font-size:11px;letter-spacing:.08em}}
+
+/* fiducia */
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.due .caso{padding:26px;display:flex;flex-direction:column;gap:18px}
+.due .si{border-color:rgba(227,18,11,.75);background:radial-gradient(120% 120% at 100% 0%,#5e0905,#1c0403 60%,#120303)}
+.et{font-size:20px;font-weight:700;line-height:1.25;color:#fff}
+.no .et{color:#b9b9be}
+.barra{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:16px;font-weight:600;color:#d6d6da}
+.barra b{color:#fff}
+.barra i{grid-column:1/-1;height:12px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.barra i::before{content:"";display:block;height:100%;width:var(--v);background:#8d8d94;border-radius:8px}
+.si .barra i::before{background:linear-gradient(90deg,var(--red),#ff6a63)}
+.barra.zero{color:#ff6a63}.barra.zero b{color:#ff4a41}
+.barra.zero i{background:transparent;border:1.5px dashed #ff4a41}
+.barra.zero b{font-size:22px;line-height:1}
+.et,.due li{text-wrap:balance}
+.due .voce{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:19px;font-weight:700;line-height:1.35;color:#fff;text-wrap:balance}
+.due ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:17px;color:#d6d6da}
+.due li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.due li::before{content:"✕";color:#8d8d94;font-weight:700}
+.si li::before{content:"✓";color:#ff6a63}
+.profilo{display:flex;align-items:center;gap:12px;margin-top:22px;width:fit-content}
+.profilo img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+.profilo span{display:grid;line-height:1.3}.profilo small{color:#c6c6cb;font-size:14px}
+@media (max-width:900px){.due{grid-template-columns:minmax(0,1fr)}.due .caso{padding:22px}}
+/* ===== NUOVA LANDING: virale + clienti ===== */
+.nh .foto{position:absolute;pointer-events:none;overflow:hidden}
+.nh .foto img{display:block;width:100%;height:auto}
+.blk{padding-block:72px}
+.fascia{background:linear-gradient(180deg,rgba(227,18,11,.10),rgba(227,18,11,.03));border-block:1px solid var(--line)}
+.blk h2{font-size:clamp(31px,4.6vw,54px);font-weight:700;letter-spacing:-.025em;line-height:1.06}
+.blk h2 em{font-style:normal;color:#ff4a41}
+.blk .lead{color:#c6c6cb;margin-top:14px;max-width:38em;font-size:clamp(17px,1.6vw,20px);text-wrap:balance}
+.nav{position:relative;z-index:2}
+.tre,.prove{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.caso,.lato,.prova{background:linear-gradient(180deg,#171719,#0f0f10);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.conto{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 16px;border-radius:14px;background:#0a0a0b;margin-bottom:18px}
+.conto span{display:grid;font-size:13px;font-weight:600;color:var(--muted)}
+.conto b{font-size:24px;line-height:1.15;color:#fff;white-space:nowrap}
+.conto .ko b{color:#ff4a41}
+.conto i{font-style:normal;color:var(--muted);font-size:20px}
+.blk h3{font-size:22px;font-weight:700;line-height:1.2}
+.caso p,.lato p{color:#b9b9be;margin-top:8px}
+.mini-nota{margin-top:14px;font-size:13px;color:var(--muted)}
+.unione{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:16px;margin-top:32px}
+.lato{padding:26px;border-color:rgba(227,18,11,.45)}
+.lato .num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);font-weight:700;margin-bottom:16px}
+.lato h3{font-size:26px}
+.lato strong{display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.piu{align-self:center;font-size:46px;font-weight:700;color:#ff4a41;line-height:1}
+.blk .tv{margin-top:44px}
+.cta{text-align:center;margin-top:36px}
+.cta .pill,.chisono .pill,.final .pill{font-size:16px;padding:10px 10px 10px 22px}
+.chi{display:flex;align-items:center;gap:12px}
+.chi img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
+.chi span{display:grid;line-height:1.25}.chi small{color:var(--muted);font-size:14px}
+.da,.a{display:grid;margin-top:16px;padding:14px 16px;border-radius:14px;background:#0a0a0b}
+.da small,.a small{font-size:13px;font-weight:600;color:var(--muted)}
+.da b{font-size:24px;line-height:1.2}
+.fr{text-align:center;color:#ff4a41;font-size:24px;font-weight:700;line-height:1;margin-top:10px}
+.a{margin-top:10px;background:linear-gradient(135deg,#a50e08,#4a0603)}
+.a small{color:#ffd0cc}.a b{font-size:clamp(27px,2.7vw,36px);line-height:1.15;white-space:nowrap}
+.chisono{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.chisono p{margin-top:16px;font-size:18px;color:#c6c6cb}.chisono p b{color:#fff}
+.chisono .pill{margin-top:26px}
+.ritr{border-radius:26px;overflow:hidden;border:1px solid rgba(227,18,11,.45);aspect-ratio:4/5}
+.ritr img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.caso p,.lato p,.chisono p,.faq p,.faq summary,.final p{text-wrap:balance}
+.stretto{max-width:820px}
+.faq{margin-top:26px;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:#121213}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#ff4a41;font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 20px 20px;color:#c6c6cb}
+.final{padding-top:72px}
+@media (max-width:1079px){
+  .nh{padding-top:clamp(140px,45vw,330px)!important}
+  .nh .foto{left:50%;top:-16px;width:min(66vw,480px);transform:translateX(-50%);-webkit-mask-image:radial-gradient(50% 50% at 50% 34%,#000 50%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 34%,#000 50%,transparent 100%)}
+  .nh .hero-t{font-size:clamp(33px,9.7vw,64px);text-shadow:0 2px 20px rgba(0,0,0,.7)}
+  .nh .kicker{background:rgba(10,10,10,.72);color:#e6e6e8}
+  .nh .sub{max-width:30em;margin-inline:auto;text-wrap:balance}
+}
+@media (min-width:1080px){
+  .nh .foto{position:relative;grid-column:2;grid-row:1/5;align-self:center;border-radius:28px;border:1px solid rgba(227,18,11,.45);box-shadow:0 0 90px rgba(227,18,11,.25)}
+  .hero.nh>h1.hero-t{font-size:clamp(42px,4.3vw,62px)}
+  .nh .sub{max-width:24em}
+}
+@media (max-width:900px){
+  .blk{padding-block:56px}
+  .tre,.prove,.chisono{grid-template-columns:minmax(0,1fr)}
+  .unione{grid-template-columns:minmax(0,1fr);gap:8px}
+  .piu{justify-self:center}
+  .chisono{gap:26px}
+  .conto{min-height:0}
+}
+
+/* ===== taglio "Theory": titoli stretti e grandi ===== */
+.hero.nh>h1.hero-t,.blk h2,.results h2,.final h2,.chiusa{font-family:Anton,Impact,"Arial Narrow",sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.004em!important;line-height:1.12!important}
+.blk h2,.results h2,.final h2{font-size:clamp(35px,5vw,62px)!important;max-width:21em}
+.final h2{margin-inline:auto}
+.hero-t em{display:block;font-size:1.36em;line-height:1.12;filter:none}
+.nh .sub{color:#d2d2d6}.nh .sub b{color:#fff}
+.nav{justify-content:center}.nav>.pill{display:none}
+.nav .logo{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 20px 7px 8px;background:rgba(10,10,10,.6)}
+.punti{list-style:none;margin:26px 0 34px;padding:0;display:grid;gap:14px;font-size:clamp(17px,1.5vw,19px);color:#e2e2e5}
+.punti li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.punti li::before{content:"✕";color:#ff4a41;font-weight:700}
+.quattro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.quattro .conto{gap:8px;padding:14px}.quattro .conto b{font-size:21px}.quattro .caso p{color:#d2d2d6;margin-top:0}
+.chiusa{font-size:clamp(28px,3.6vw,46px);text-align:center;margin-top:44px;text-wrap:balance}.chiusa em{font-style:normal;color:#ff4a41}
+.punti b{color:#fff}
+.piano{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
+.piano li{display:grid;grid-template-columns:210px 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#171719,#0f0f10)}
+.quando{display:flex;flex-direction:column;justify-content:center;padding:20px 22px;background:linear-gradient(135deg,#a50e08,#5a0804);font:400 31px/1.12 Anton,Impact,sans-serif;text-transform:uppercase}
+.quando small{font:600 14px/1.4 var(--font);text-transform:none;color:#ffd0cc}
+.top .quando{background:linear-gradient(135deg,#ff3a30,#c40f08)}.piano .top{border-color:rgba(227,18,11,.8)}
+.cosa{padding:22px 24px}.cosa p{color:#c6c6cb;margin-top:8px;text-wrap:pretty}.cosa b{color:#fff}
+.domande{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.dom{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;padding:22px;background:#121213}
+.dom h3{min-height:2.4em}.dom p{margin-top:14px;padding:14px;border-radius:14px;line-height:1.35;text-wrap:balance}
+.dom small{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.dom .loro{background:#0a0a0b;color:#a9a9af}.dom .noi{background:linear-gradient(135deg,#8f0d07,#4a0603);color:#fff;font-weight:600}.dom .noi small{color:#ffd0cc}
+@media (max-width:1100px){.domande{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.dom h3{min-height:0}.domande,.piano li{grid-template-columns:minmax(0,1fr)}.quando{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;padding:12px 20px;font-size:26px}.quando small{font-size:16px}.cosa{padding:18px 20px 20px}}
+.cta .pill,.chisono .pill,.final .pill{font-size:24px!important;padding:14px 14px 14px 36px!important;gap:22px;box-shadow:0 0 0 6px rgba(227,18,11,.22),0 16px 50px rgba(227,18,11,.35)}
+.cta .pill b,.chisono .pill b,.final .pill b{width:54px;height:54px;font-size:26px;flex:none}
+.leadf.corto .next{font-size:20px;padding:20px 12px}
+@media (max-width:640px){.cta .pill,.chisono .pill,.final .pill{display:flex;justify-content:space-between;width:100%;font-size:22px!important;padding:12px 12px 12px 28px!important}.final .box{padding-inline:18px}.final .pill{font-size:20px!important;padding:12px 12px 12px 22px!important;gap:10px;white-space:nowrap}.final .pill b{width:50px;height:50px}}
+.urgenza{text-align:center}.urgenza h2,.urgenza .lead{margin-inline:auto}
+@media (max-width:1100px){.quattro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.quattro{grid-template-columns:minmax(0,1fr)}.quattro .conto b{font-size:24px}}
+@media (max-width:1079px){.hero-t em{font-size:1.2em;white-space:nowrap}.hero.nh>h1.hero-t{font-size:clamp(35px,10.6vw,72px)}.nh .foto{top:-22px}.nh{padding-top:clamp(142px,46vw,340px)!important}}
+@media (min-width:1080px){.hero.nh>h1.hero-t{grid-row:2;font-size:clamp(46px,4.5vw,64px)}.nh .sub{max-width:27em;font-size:20px!important}}
 </style>
 
 <div class="wrap">
@@ -425,10 +560,10 @@ button{font-family:var(--font)}
     <a class="pill toquiz" href="#barra">Parti da qui <b>→</b></a>
   </nav>
 
-  <header class="hero">
-    <div class="kicker"><i></i>Caso reale · La Mole d'Oro, Torino</div>
-    <h1 class="hero-t"><em>+10K follower</em><br><em>in 2 mesi.</em><br>Il prossimo<br>puoi essere tu.</h1>
-    <p class="sub"><span class="l1"><b>L'abbiamo fatto con un orologiaio.</b></span><span class="l2">Ti diciamo gratis come farlo con te.</span></p>
+  <header class="hero nh">
+    <div class="foto" aria-hidden="true"><img src="img/charlie-indica.jpg" alt="" width="900" height="1201"></div>
+    <h1 class="hero-t">Basta pagare agenzie<br>che non sanno dirti<em>quando avrai<br>risultati.</em></h1>
+    <p class="sub"><b>Io ti do un piano con le date:</b> cosa facciamo, quando e perché. E ti porto sia le views sia i clienti, perché se nessuno ti conosce, nessuno compra.</p>
 
     <div class="sbox" id="barra">
       <form class="leadf corto" id="leadf" novalidate>
@@ -436,13 +571,80 @@ button{font-family:var(--font)}
         <label for="l-tel"><span>Telefono</span><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required></label>
         <input class="trap" id="l-trap" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="lerr" id="l-err" role="alert" hidden></p>
-        <button class="next" id="l-btn" type="submit">Voglio essere richiamato →</button>
-        <a class="wa wa-form" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20vostra%20pagina%3A%20vorrei%20sapere%20come%20aumentare%20i%20follower." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Scrivici su WhatsApp</a>
-        <p class="nota">Chiamata gratuita, entro 24 ore. Usiamo i tuoi dati solo per ricontattarti: <a href="https://www.iubenda.com/privacy-policy/19476671" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <button class="next" id="l-btn" type="submit">Voglio il mio piano →</button>
+        <a class="wa wa-form" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20tua%20pagina%3A%20vorrei%20diventare%20virale%20e%20trovare%20nuovi%20clienti." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Scrivici su WhatsApp</a>
+        <p class="nota">Ti chiamiamo noi entro 24 ore, gratis. Usiamo i tuoi dati solo per ricontattarti: <a href="https://www.iubenda.com/privacy-policy/19476671" target="_blank" rel="noopener">privacy policy</a>.</p>
       </form>
       <div class="fatto" id="fatto" tabindex="-1" hidden></div>
     </div>
 
+  </header>
+</div>
+
+<section class="blk">
+  <div class="wrap">
+    <h2>Vuoi vendere di più, ma <em>delle agenzie non ti fidi.</em></h2>
+    <p class="lead">E ti capisco. Paghi, e poi resti lì ad aspettare senza sapere niente:</p>
+    <ul class="punti">
+      <li><span>Non sai <b>cosa</b> stanno facendo con i tuoi soldi.</span></li>
+      <li><span>Non sai <b>quando</b> vedrai qualcosa.</span></li>
+      <li><span>Non sai <b>perché</b> hanno scelto di fare così.</span></li>
+    </ul>
+    <p class="lead">Magari è già successo a qualcuno che conosci:</p>
+    <div class="quattro">
+      <article class="caso"><div class="conto"><span>Logo e sito<b>Nuovi</b></span><i>→</i><span class="ko">Clienti in più<b>0</b></span></div><p>C'è chi ha rifatto tutta l'immagine dell'azienda. Bellissima, ma non è entrato un cliente in più.</p></article>
+      <article class="caso"><div class="conto"><span>Messaggio<b>Lunedì</b></span><i>→</i><span class="ko">Risposta<b>Venerdì</b></span></div><p>C'è chi aveva un dubbio urgente e ha aspettato giorni prima di ricevere una risposta.</p></article>
+      <article class="caso"><div class="conto"><span>Views<b>200.000</b></span><i>→</i><span class="ko">Vendite<b>0</b></span></div><p>C'è chi ha fatto tante views, ma nessuno gli ha costruito un modo per trasformarle in vendite.</p></article>
+      <article class="caso"><div class="conto"><span>Pubblicità<b>Tanta</b></span><i>→</i><span class="ko">Fiducia<b>Zero</b></span></div><p>E c'è chi ha fatto solo pubblicità. Offerta perfetta, ma nessuno sapeva chi fosse.</p></article>
+    </div>
+    <p class="mini-nota">Situazioni di esempio.</p>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="blk fascia">
+  <div class="wrap">
+    <h2>C'è chi ti promette views. C'è chi ti promette clienti. <em>Io tutte e due.</em></h2>
+    <p class="lead">Chi ti fa solo views ti lascia senza vendite. E chi ti dice «basta like, conta solo vendere» si dimentica una cosa: se nessuno ti conosce, nessuno si fida. Vendere così è molto più difficile.</p>
+    <div class="due">
+      <article class="caso no">
+        <span class="et">Vendi, ma non ti conosce nessuno</span>
+        <div class="barra"><span>La tua offerta</span><b>Perfetta</b><i style="--v:100%"></i></div>
+        <div class="barra"><span>Il tuo sistema di vendita</span><b>Perfetto</b><i style="--v:100%"></i></div>
+        <div class="barra zero"><span>La tua affidabilità</span><b>Zero</b><i style="--v:0%"></i></div>
+        <p class="voce">«Ma questi chi sono? Non mi fido.»</p>
+      </article>
+      <article class="caso si">
+        <span class="et">Vendi, e ti conoscono già</span>
+        <div class="barra"><span>La tua offerta</span><b>Perfetta</b><i style="--v:100%"></i></div>
+        <div class="barra"><span>Il tuo sistema di vendita</span><b>Perfetto</b><i style="--v:100%"></i></div>
+        <div class="barra"><span>La tua affidabilità</span><b>Alta</b><i style="--v:100%"></i></div>
+        <p class="voce">«Ah sì, li vedo sempre nei video. Quanto costa?»</p>
+      </article>
+    </div>
+    <p class="chiusa">Le views non fanno male. <em>Fa male fermarsi alle views.</em></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2>A te serve un sistema che fa <em>le due cose insieme.</em></h2>
+    <p class="lead">Ti facciamo conoscere. E mentre ti conoscono, vendi. Una cosa aiuta l'altra.</p>
+    <div class="unione">
+      <article class="lato">
+        <span class="num">1</span>
+        <h3>Ti facciamo conoscere</h3>
+        <p>Pensiamo, giriamo e montiamo i tuoi video. Le persone ti vedono, ti riconoscono e iniziano a fidarsi di te.</p>
+        <strong>Crescita forte dal terzo mese</strong>
+      </article>
+      <div class="piu" aria-hidden="true">+</div>
+      <article class="lato">
+        <span class="num">2</span>
+        <h3>Vendiamo i tuoi prodotti</h3>
+        <p>Intanto, con la pubblicità su Instagram, Facebook e TikTok, mostriamo la tua offerta. Chi la vede sa già chi sei, e ti contatta.</p>
+        <strong>Primi contatti dalla prima settimana</strong>
+      </article>
+    </div>
     <div class="tv" id="tv">
       <div class="body">
         <div class="scr">
@@ -455,61 +657,138 @@ button{font-family:var(--font)}
       <div class="stand" aria-hidden="true"></div>
     </div>
 
-  </header>
-</div>
-
-<section class="results">
-  <div class="wrap">
-    <p class="why">Perché dovresti fidarti di noi?</p>
-    <h2>Risultati reali, numeri reali</h2>
-    <p class="lead">Questi sono alcuni dei clienti su cui abbiamo lavorato.</p>
-    <div class="stats" id="stats"></div>
-
-    <div class="filters" id="filters" role="group" aria-label="Filtra per settore"></div>
-    <div class="wall" id="wall"></div>  </div>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
 </section>
 
-<section class="services">
+<section class="blk fascia">
   <div class="wrap">
-    <h2>Due modi per crescere</h2>
-    <div class="two">
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-        <span>PUBBLICITÀ</span>
-        <h3>Clienti subito.</h3>
-        <p>Facciamo vedere la tua offerta alle persone della tua zona, su Instagram, Facebook e TikTok.</p>
-        <div class="when">Primi contatti dalla prima settimana</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></div>
-        <span>SOCIAL</span>
-        <h3>Ti conoscono tutti.</h3>
-        <p>Pensiamo, giriamo e montiamo video fatti per diventare virali.</p>
-        <div class="when">Crescita forte dal terzo mese</div>
-      </article>
+    <h2>Ecco il tuo piano, <em>con tutte le scadenze.</em></h2>
+    <p class="lead">Sai prima cosa facciamo noi, cosa devi fare tu, e perché. Niente «vediamo come va».</p>
+    <ol class="piano">
+      <li><div class="quando"><small>Entro</small>24 ore</div><div class="cosa"><h3>Ti chiamiamo</h3><p><b>Tu:</b> ci racconti la tua azienda in 20 minuti.</p><p><b>Perché:</b> dobbiamo capire se possiamo aiutarti davvero. Se non possiamo, te lo diciamo.</p></div></li>
+      <li><div class="quando"><small>Prima di</small>iniziare</div><div class="cosa"><h3>Ti diamo il piano con le date</h3><p><b>Tu:</b> lo leggi, chiedi quello che vuoi e decidi.</p><p><b>Perché:</b> devi sapere per cosa paghi prima di pagare.</p></div></li>
+      <li><div class="quando"><small>Dalla</small>settimana 1</div><div class="cosa"><h3>Parte la pubblicità, arrivano i primi contatti</h3><p><b>Tu:</b> rispondi a chi ti scrive.</p><p><b>Perché:</b> così inizi a vendere subito, senza aspettare di diventare famoso.</p></div></li>
+      <li><div class="quando"><small>Entro il</small>mese 1</div><div class="cosa"><h3>Escono i tuoi primi video</h3><p><b>Tu:</b> ti fai trovare pronto il giorno delle riprese. Idee e montaggio li facciamo noi.</p><p><b>Perché:</b> la gente inizia a vederti e a riconoscerti.</p></div></li>
+      <li class="top"><div class="quando"><small>Dal</small>mese 3</div><div class="cosa"><h3>Ti conoscono, e vendere diventa più facile</h3><p><b>Tu:</b> continui a fare bene il tuo lavoro.</p><p><b>Perché:</b> chi ti ha già visto tante volte si fida prima, e la pubblicità rende di più.</p></div></li>
+    </ol>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2>Fai queste quattro domande <em>a qualsiasi agenzia.</em></h2>
+    <p class="lead">Se non sa risponderti, stai comprando un salto nel vuoto.</p>
+    <div class="domande">
+      <div class="dom"><h3>Cosa farete?</h3><p class="loro"><small>Le altre</small>«Tranquillo, ci pensiamo noi.»</p><p class="noi"><small>Viral Club</small>Ti facciamo vedere tutto, passaggio per passaggio.</p></div>
+      <div class="dom"><h3>Quando vedrò qualcosa?</h3><p class="loro"><small>Le altre</small>«Eh, ci vuole tempo.»</p><p class="noi"><small>Viral Club</small>Hai una data per ogni passaggio.</p></div>
+      <div class="dom"><h3>Cosa devo fare io?</h3><p class="loro"><small>Le altre</small>«Poi ti facciamo sapere.»</p><p class="noi"><small>Viral Club</small>Lo sai dal primo giorno.</p></div>
+      <div class="dom"><h3>Perché fate così?</h3><p class="loro"><small>Le altre</small>«Fidati.»</p><p class="noi"><small>Viral Club</small>Ti spieghiamo il motivo di ogni scelta.</p></div>
     </div>
   </div>
 </section>
 
-<section class="game" aria-labelledby="game-t">
+<section class="blk fascia">
   <div class="wrap">
-    <a class="gcard" href="gioco/">
-      <div class="gimg"><img src="img/gioco.jpg" alt="Il gioco VIRAL CLUB: un uomo davanti a due porte, Viral Club e Altre agenzie" loading="lazy" width="800" height="467"><span class="gbeta">GIOCO 3D · BETA</span></div>
-      <div class="gtxt">
-        <span>HAI UN MINUTO?</span>
-        <h2 id="game-t">Due porte. Scegli quella giusta.</h2>
-        <p>Davanti a te ci sono due porte: Viral Club e le altre agenzie. Cammina, entra in una e guarda cosa succede alle views della tua azienda.</p>
-        <span class="pill">Gioca ora <b>→</b></span>
-      </div>
-    </a>
+    <h2>È lo stesso sistema che <em>ho usato prima su di me.</em></h2>
+    <p class="lead">Il mio profilo Social Chars è la prova. Se questa pagina fosse di un'agenzia mai sentita, l'avresti già chiusa. Invece stai leggendo, perché mi conosci.</p>
+    <a class="profilo" href="https://www.instagram.com/social__chars/" target="_blank" rel="noopener"><img src="img/av-socialchars.jpg" alt=""><span><b>@social__chars</b><small>91.500 follower tra TikTok e Instagram</small></span></a>
+    <div class="stats" id="stats"></div>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <h2>Poi lo abbiamo usato <em>con i nostri clienti.</em></h2>
+    <p class="lead">Avvocati, nutrizionisti, ristoranti, officine, orologiai, compro oro, personal trainer, erboristerie, aziende di piastrelle. Lavori diversissimi, stesso percorso.</p>
+    <div class="prove">
+      <article class="prova">
+        <div class="chi"><img src="img/av-agostino.jpg" alt=""><span><b>Agostino Ceramiche</b><small>Azienda di piastrelle</small></span></div>
+        <div class="da"><small>Views</small><b>14,6 milioni</b></div>
+        <div class="fr" aria-hidden="true">↓</div>
+        <div class="a"><small>Fatturato dall'online</small><b>+1 milione €</b></div>
+      </article>
+      <article class="prova">
+        <div class="chi"><img src="img/av-drovetti.jpg" alt=""><span><b>Domenico Drovetti</b><small>Nutrizionista</small></span></div>
+        <div class="da"><small>Follower</small><b>196.000</b></div>
+        <div class="fr" aria-hidden="true">↓</div>
+        <div class="a"><small>Fatturato</small><b>5 volte tanto</b></div>
+      </article>
+      <article class="prova">
+        <div class="chi"><img src="img/av-orologiaio.jpg" alt=""><span><b>La Mole d'Oro</b><small>Orologiaio a Torino</small></span></div>
+        <div class="da"><small>Follower in 2 mesi</small><b>+10K</b></div>
+        <div class="fr" aria-hidden="true">↓</div>
+        <div class="a"><small>Views in totale</small><b>18,7 milioni</b></div>
+      </article>
+    </div>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="results">
+  <div class="wrap">
+    <h2>Lascia che ti mostri altri esempi</h2>
+    <p class="lead">Scegli il settore più vicino al tuo. Tocca un video per aprire il profilo.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtra per settore"></div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="blk fascia">
+  <div class="wrap">
+    <h2>Oggi puoi farlo anche tu. <em>Ecco chi lavora per te.</em></h2>
+    <p class="lead">Tu pensi alla tua azienda. Al resto pensiamo noi, dalla prima idea al cliente che ti scrive.</p>
+    <div class="tre">
+      <article class="lato"><span class="num">1</span><h3>Chi trova le idee</h3><p>Studiamo la tua azienda e scriviamo i video partendo da quello che sui social ha già funzionato.</p></article>
+      <article class="lato"><span class="num">2</span><h3>Chi gira e monta</h3><p>Riprese e montaggio li facciamo noi. Tu devi solo metterci la faccia, o la tua azienda.</p></article>
+      <article class="lato"><span class="num">3</span><h3>Chi ti porta clienti</h3><p>Mentre i video ti fanno conoscere, la pubblicità mostra la tua offerta e raccoglie i contatti.</p></article>
+    </div>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap urgenza">
+    <h2>Ogni mese che aspetti, <em>conoscono il tuo concorrente.</em></h2>
+    <p class="lead">Lui pubblica, la gente lo vede, si fida e compra da lui. Tu magari lavori meglio, ma non lo sa nessuno.</p>
+    <p class="cta"><a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a></p>
+  </div>
+</section>
+
+<section class="blk fascia">
+  <div class="wrap chisono">
+    <div class="ritr"><img src="img/charlie-sicuro.jpg" alt="Carlo Alberto Salerno" width="900" height="1201" loading="lazy"></div>
+    <div>
+      <h2>Chi sono, e come nasce <em>Viral Club</em></h2>
+      <p>Sono Carlo Alberto Salerno. Sui social mi conoscono come <b>Social Chars</b>, quello che fa diventare virali le persone.</p>
+      <p>Ma un'azienda non vive di views: vive di clienti. E senza farsi conoscere, i clienti sono molto più difficili da trovare.</p>
+      <p>Per questo con Tommaso Amenta ho creato <b>Viral Club</b>: un'agenzia che fa tutte e due le cose, insieme.</p>
+      <a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap stretto">
+    <h2>Hai ancora dei dubbi?</h2>
+    <div class="faq">
+      <details><summary>Cosa succede dopo che lascio il numero?</summary><p>Ti chiamiamo noi entro 24 ore. In 20 minuti ci racconti la tua attività e ti diciamo con sincerità se possiamo aiutarti. La chiamata è gratuita.</p></details>
+      <details><summary>Ma le views servono davvero?</summary><p>Sì. Chi ti ha già visto si fida prima, e comprare da te gli viene più facile. Da sole però non bastano: serve anche un modo per trasformare chi ti guarda in un cliente. Noi facciamo tutte e due.</p></details>
+      <details><summary>Quanto costa?</summary><p>Dipende da cosa ti serve: solo i video, solo la pubblicità o tutte e due. Te lo diciamo in chiamata, prima di iniziare.</p></details>
+      <details><summary>Quando vedo i primi risultati?</summary><p>Con la pubblicità i primi contatti arrivano di solito dalla prima settimana. Con i video la crescita forte arriva dal terzo mese. Per questo vanno fatti insieme: i video creano la fiducia, la pubblicità la trasforma in clienti.</p></details>
+      <details><summary>Funziona anche per il mio lavoro?</summary><p>Abbiamo lavorato con avvocati, nutrizionisti, ristoranti, officine, orologiai, erboristerie e aziende di piastrelle. Se con il tuo lavoro non possiamo aiutarti, te lo diciamo in chiamata.</p></details>
+      <details><summary>Devo pensare io ai video?</summary><p>No. Le idee, le riprese e il montaggio li facciamo noi.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="final" id="parti">
   <div class="wrap"><div class="box">
-    <h2>Il prossimo caso studio può essere il tuo.</h2>
-    <p>Chiamata gratuita di 20 minuti. Ti diciamo con sincerità se possiamo aiutarti.</p>
-    <a class="pill toquiz" href="#barra">Prenota la chiamata gratuita <b>→</b></a>  </div></div>
+    <h2>Vuoi sapere quando arriveranno i tuoi risultati?</h2>
+    <p>Lascia nome e numero: ti chiamiamo noi entro 24 ore.</p>
+    <a class="pill toquiz" href="#barra">Voglio il mio piano <b>→</b></a>  </div></div>
 </section>
 
 <footer class="foot-site">
@@ -530,9 +809,9 @@ button{font-family:var(--font)}
 
 
 </div>
-<a class="wa wa-fisso" id="waFisso" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20vostra%20pagina%3A%20vorrei%20sapere%20come%20aumentare%20i%20follower." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+<a class="wa wa-fisso" id="waFisso" href="https://wa.me/393295881746?text=Ciao%21%20Ho%20visto%20la%20tua%20pagina%3A%20vorrei%20diventare%20virale%20e%20trovare%20nuovi%20clienti." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
 <div class="bar" id="bar"><div class="in">
-  <div class="bar-txt"><strong>Vuoi risultati così?</strong><small>Diventa cliente: partiamo dalla tua attività.</small></div>
+  <div class="bar-txt"><strong>Vuoi un piano con le date?</strong><small>Ti chiamiamo noi entro 24 ore, gratis.</small></div>
   <a class="pill toquiz" href="#barra">Parti da qui <b>→</b></a>
   <button class="x" type="button" id="barX" aria-label="Chiudi">✕</button>
 </div></div>
